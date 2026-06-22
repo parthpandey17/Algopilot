@@ -1,0 +1,184 @@
+// This is your Prisma schema file
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(uuid())
+  email         String   @unique
+  name          String
+  password      String?
+  googleId      String?  @unique
+  avatar        String?
+  role          String   @default("user")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  codingProfile   CodingProfile?
+  roadmaps        Roadmap[]
+  recommendations Recommendation[]
+  chatSessions    ChatSession[]
+
+  @@index([email])
+  @@index([googleId])
+}
+
+model CodingProfile {
+  id                String   @id @default(uuid())
+  userId            String   @unique
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  leetcodeUsername  String?
+  codeforcesUsername String?
+
+  // LeetCode stats
+  lcTotalSolved     Int      @default(0)
+  lcEasySolved      Int      @default(0)
+  lcMediumSolved    Int      @default(0)
+  lcHardSolved      Int      @default(0)
+  lcContestRating   Float?
+  lcContestRank     Int?
+  lcTopPercentage   Float?
+  lcAcceptanceRate  Float?
+
+  // Codeforces stats
+  cfRating          Int?
+  cfMaxRating       Int?
+  cfRank            String?
+  cfMaxRank         String?
+  cfContestsCount   Int      @default(0)
+
+  // Computed weakness/strength data
+  weakTopics        Json?
+  strongTopics      Json?
+  topicDistribution Json?
+
+  lastSyncedAt      DateTime?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  snapshots       ProfileSnapshot[]
+  contestHistory  ContestHistory[]
+
+  @@index([userId])
+  @@index([leetcodeUsername])
+  @@index([codeforcesUsername])
+}
+
+model ProfileSnapshot {
+  id              String   @id @default(uuid())
+  profileId       String
+  profile         CodingProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  lcTotalSolved   Int      @default(0)
+  lcEasySolved    Int      @default(0)
+  lcMediumSolved  Int      @default(0)
+  lcHardSolved    Int      @default(0)
+  lcContestRating Float?
+  cfRating        Int?
+  cfMaxRating     Int?
+  snapshotDate    DateTime @default(now())
+
+  @@index([profileId])
+  @@index([snapshotDate])
+}
+
+model ContestHistory {
+  id          String   @id @default(uuid())
+  profileId   String
+  profile     CodingProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  platform    String   // "leetcode" | "codeforces"
+  contestName String
+  contestId   String?
+  rank        Int?
+  ratingChange Int?
+  newRating   Int?
+  problemsSolved Int?
+  totalProblems  Int?
+  contestDate DateTime
+
+  @@index([profileId])
+  @@index([platform])
+  @@index([contestDate])
+}
+
+model Roadmap {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  type        String   // "30day" | "60day" | "placement" | "competitive"
+  title       String
+  description String?
+  content     Json     // Full roadmap data
+  isActive    Boolean  @default(true)
+  progress    Float    @default(0)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId])
+  @@index([type])
+}
+
+model Recommendation {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  platform    String   // "leetcode" | "codeforces"
+  problemId   String?
+  problemName String
+  problemUrl  String
+  difficulty  String
+  topic       String
+  reason      String
+  priority    Int      @default(5)
+
+  isSolved    Boolean  @default(false)
+  isSkipped   Boolean  @default(false)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId])
+  @@index([platform])
+  @@index([isSolved])
+}
+
+model ChatSession {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  title     String   @default("New Chat")
+  isActive  Boolean  @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  messages  ChatMessage[]
+
+  @@index([userId])
+}
+
+model ChatMessage {
+  id        String   @id @default(uuid())
+  sessionId String
+  session   ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  role      String   // "user" | "assistant"
+  content   String   @db.Text
+  metadata  Json?
+
+  createdAt DateTime @default(now())
+
+  @@index([sessionId])
+  @@index([createdAt])
+}

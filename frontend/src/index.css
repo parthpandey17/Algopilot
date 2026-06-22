@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-gray-100;
+  }
+  body {
+    @apply bg-surface text-gray-800 antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-card rounded-2xl shadow-card border border-gray-100/80 p-6;
+  }
+  .card-hover {
+    @apply card transition-all duration-200 hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+  .btn-primary {
+    @apply bg-primary-500 hover:bg-primary-600 text-white font-medium px-4 py-2.5 rounded-xl 
+           transition-all duration-150 active:scale-95 shadow-sm hover:shadow-glow disabled:opacity-50 
+           disabled:cursor-not-allowed disabled:active:scale-100;
+  }
+  .btn-secondary {
+    @apply bg-gray-50 hover:bg-gray-100 text-gray-700 font-medium px-4 py-2.5 rounded-xl 
+           transition-all duration-150 active:scale-95 border border-gray-200;
+  }
+  .btn-ghost {
+    @apply text-gray-600 hover:text-gray-900 hover:bg-gray-100 font-medium px-3 py-2 rounded-xl 
+           transition-all duration-150 active:scale-95;
+  }
+  .input {
+    @apply w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm
+           placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-300 
+           focus:border-transparent transition-all duration-150;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-blue { @apply badge bg-primary-50 text-primary-700; }
+  .badge-purple { @apply badge bg-lavender-100 text-lavender-700; }
+  .badge-green { @apply badge bg-mint-100 text-mint-700; }
+  .badge-red { @apply badge bg-red-50 text-red-600; }
+  .badge-orange { @apply badge bg-orange-50 text-orange-600; }
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-600
+           hover:bg-primary-50 hover:text-primary-700 transition-all duration-150 cursor-pointer;
+  }
+  .sidebar-link.active {
+    @apply bg-primary-50 text-primary-700;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+
+/* Animations */
+.animate-in { animation: fadeIn 0.3s ease-out, slideUp 0.3s ease-out; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(8px); }
+  to { transform: translateY(0); }
+}
+
+/* Prose for AI chat */
+.prose-chat {
+  @apply text-sm text-gray-700 leading-relaxed;
+}
+.prose-chat h1, .prose-chat h2, .prose-chat h3 {
+  @apply font-semibold text-gray-900 mt-3 mb-1;
+}
+.prose-chat ul, .prose-chat ol {
+  @apply my-2 pl-5;
+}
+.prose-chat li { @apply mb-1; }
+.prose-chat code {
+  @apply bg-gray-100 text-gray-800 px-1.5 py-0.5 rounded text-xs font-mono;
+}
+.prose-chat pre {
+  @apply bg-gray-900 text-gray-100 p-4 rounded-xl my-3 overflow-x-auto text-xs;
+}
+.prose-chat strong { @apply font-semibold text-gray-900; }
+.prose-chat a { @apply text-primary-600 underline; }

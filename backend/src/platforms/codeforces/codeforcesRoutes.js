@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { authGuard } from '../../shared/middleware/authGuard.js';
+import { attachDataSource } from '../../shared/middleware/mode.js';
+import * as ctrl from './codeforcesController.js';
+const router = Router();
+const guard = [authGuard, attachDataSource('live')];
+router.get('/platforms/codeforces/dashboard', guard, ctrl.dashboard);
+router.get('/platforms/codeforces/topics', guard, ctrl.topics);
+router.get('/platforms/codeforces/rating', guard, ctrl.rating);
+router.get('/platforms/codeforces/topics/weak', guard, ctrl.weakTopics);
+router.get('/platforms/codeforces/contests', guard, ctrl.contests);
+router.get('/platforms/codeforces/history', guard, ctrl.history);
+export default router;

@@ -1,0 +1,37 @@
+{
+  "name": "coding-profile-analyzer-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Coding Profile Analyzer \u2014 frontend (Phase 9)",
+  "engines": {
+    "node": ">=20 <23"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "echo \"(lint configured in a later stage)\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify": "npm run build && npm run test"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.59.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.27.0",
+    "recharts": "^2.13.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@vitejs/plugin-react": "^4.3.3",
+    "autoprefixer": "^10.4.20",
+    "jsdom": "^25.0.1",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14",
+    "vite": "^5.4.10",
+    "vitest": "^2.1.9"
+  }
+}

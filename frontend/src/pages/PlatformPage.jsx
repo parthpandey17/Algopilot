@@ -16,7 +16,12 @@ function tabsFor(caps, mode) {
   const t = [{ value: 'overview', label: 'Overview' }, { value: 'topics', label: 'Topics' }, { value: 'weak', label: 'Weak areas' }];
   if (caps?.hasRatingSystem) t.splice(1, 0, { value: 'rating', label: 'Rating' });
   if (caps?.hasContests) t.push({ value: 'contests', label: 'Contests' });
-  if (mode !== 'demo') t.push({ value: 'coaching', label: 'Coaching' });
+  // AI features are live-only (they need the authenticated, analyzed profile).
+  if (mode !== 'demo') {
+    t.push({ value: 'coaching', label: 'Coaching' });
+    t.push({ value: 'plan', label: 'Plan' });
+    t.push({ value: 'mentor', label: 'Mentor' });
+  }
   t.push({ value: 'history', label: 'History' });
   return t;
 }

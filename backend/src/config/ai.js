@@ -14,6 +14,9 @@ export const aiConfig = {
   apiKey: process.env.OPENAI_API_KEY || null,
   model: process.env.AI_MODEL || 'gpt-4o-mini',
   maxTokens: num('AI_MAX_TOKENS', 700),
+  // Per-feature output budgets (plans need more room for prose; chat stays short).
+  planMaxTokens: num('AI_PLAN_MAX_TOKENS', 900),
+  chatMaxTokens: num('AI_CHAT_MAX_TOKENS', 500),
   temperature: num('AI_TEMPERATURE', 0.4),
   // Failover to a secondary provider is OFF by default in v1 (Phase 6 decision).
   failoverEnabled: process.env.AI_FAILOVER === 'true',

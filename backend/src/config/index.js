@@ -38,6 +38,7 @@ const schema = z.object({
   REFRESH_TTL_DAYS: z.coerce.number().int().positive().default(7),
   CLIENT_URL: z.string().default('http://localhost:5173'),
   COOKIE_SECURE: z.coerce.boolean().default(false),
+  COOKIE_SAME_SITE: z.enum(['strict', 'lax', 'none']).default('strict'),
 
   // ---- Google OAuth (Stage 8.3) — optional; endpoints report "not configured" if absent ----
   GOOGLE_CLIENT_ID: z.string().optional(),

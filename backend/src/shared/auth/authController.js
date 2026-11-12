@@ -37,7 +37,7 @@ function setRefreshCookie(res, token) {
   res.cookie(REFRESH_COOKIE, token, {
     httpOnly: true,
     secure: config.COOKIE_SECURE,
-    sameSite: 'strict',
+    sameSite: config.COOKIE_SAME_SITE,
     path: '/api/v1/auth',
     maxAge: config.REFRESH_TTL_DAYS * 24 * 60 * 60 * 1000,
   });

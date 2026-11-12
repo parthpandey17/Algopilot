@@ -61,6 +61,7 @@ async function raw(path, { method = 'GET', body, headers = {}, _retried = false 
 export const api = {
   get: (p, opts) => raw(p, { ...opts, method: 'GET' }),
   post: (p, body, opts) => raw(p, { ...opts, method: 'POST', body }),
+  patch: (p, body, opts) => raw(p, { ...opts, method: 'PATCH', body }),
   del: (p, opts) => raw(p, { ...opts, method: 'DELETE' }),
   refresh: doRefresh,
   base: BASE,
